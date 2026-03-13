@@ -2,13 +2,18 @@ package com.mitch.template
 
 import android.app.Application
 import android.content.pm.ApplicationInfo
+import android.os.Build
 import android.os.StrictMode
 import android.os.StrictMode.ThreadPolicy.Builder
+import com.mitch.template.di.AppContainer
 import com.mitch.template.di.DefaultDependenciesProvider
 import com.mitch.template.di.DependenciesProvider
 import timber.log.Timber
 
 class TemplateApplication : Application() {
+
+    // AppContainer instance used by the rest of classes to obtain dependencies
+    lateinit var container: AppContainer
 
     lateinit var dependenciesProvider: DependenciesProvider
 
@@ -16,6 +21,7 @@ class TemplateApplication : Application() {
         super.onCreate()
         dependenciesProvider = DefaultDependenciesProvider(this)
 
+        container = AppContainer(this)
         if (isDebuggable()) {
             Timber.plant(Timber.DebugTree())
             setStrictModePolicy()

@@ -8,4 +8,13 @@ sealed interface TemplateNavKey : NavKey {
 
     @Serializable
     data object Home : TemplateNavKey
+
+    @Serializable
+    data object Dialer : TemplateNavKey
+
+    @Serializable
+    data object History : TemplateNavKey
+
+    @Serializable
+    data object Contacts : TemplateNavKey
 }

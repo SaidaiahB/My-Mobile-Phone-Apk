@@ -260,6 +260,7 @@ dependencies {
     // Navigation
     implementation(libs.nav3.runtime)
     implementation(libs.nav3.ui)
+    implementation("androidx.navigation:navigation-compose:2.7.7")
 
     // Database
     ksp(libs.room.compiler)
@@ -268,6 +269,7 @@ dependencies {
 
     // Datastore (previously SharedPreferences)
     implementation(libs.datastore.core)
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
     implementation(libs.protobuf.kotlin.lite)
 
     // Logging
